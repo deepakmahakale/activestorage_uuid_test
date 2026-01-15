@@ -1,0 +1,19 @@
+<div id="<%= dom_id model_uuid %>">
+  <div>
+    <strong>Name:</strong>
+    <%= model_uuid.name %>
+  </div>
+
+  <div>
+    <strong>File:</strong>
+    <%= link_to model_uuid.file.filename, model_uuid.file if model_uuid.file.attached? %>
+  </div>
+
+  <div>
+    <strong>Images:</strong>
+    <% model_uuid.images.each do |image| %>
+      <div><%= link_to image.filename, image %></div>
+    <% end %>
+  </div>
+
+</div>

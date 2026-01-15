@@ -1,0 +1,16 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Model uuids" %>
+
+<h1>Model uuids</h1>
+
+<div id="model_uuids">
+  <% @model_uuids.each do |model_uuid| %>
+    <%= render model_uuid %>
+    <p>
+      <%= link_to "Show this model uuid", model_uuid %>
+    </p>
+  <% end %>
+</div>
+
+<%= link_to "New model uuid", new_model_uuid_path %>

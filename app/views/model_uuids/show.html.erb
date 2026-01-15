@@ -1,0 +1,10 @@
+<p style="color: green"><%= notice %></p>
+
+<%= render @model_uuid %>
+
+<div>
+  <%= link_to "Edit this model uuid", edit_model_uuid_path(@model_uuid) %> |
+  <%= link_to "Back to model uuids", model_uuids_path %>
+
+  <%= button_to "Destroy this model uuid", @model_uuid, method: :delete %>
+</div>

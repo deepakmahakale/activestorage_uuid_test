@@ -1,0 +1,16 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Model bigints" %>
+
+<h1>Model bigints</h1>
+
+<div id="model_bigints">
+  <% @model_bigints.each do |model_bigint| %>
+    <%= render model_bigint %>
+    <p>
+      <%= link_to "Show this model bigint", model_bigint %>
+    </p>
+  <% end %>
+</div>
+
+<%= link_to "New model bigint", new_model_bigint_path %>

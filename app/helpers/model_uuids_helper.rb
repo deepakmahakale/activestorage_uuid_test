@@ -1,0 +1,2 @@
+module ModelUuidsHelper
+end

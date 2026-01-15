@@ -1,0 +1,22 @@
+
+Create new <a href="<%= new_model_bigint_path %>">ModelBigint</a>
+
+<h1>Home#index</h1>
+<table>
+  <tr>
+    <th>name</th>
+    <th></th>
+  </tr>
+  <% @model1.each do |model1| %>
+    <tr>
+      <td><%= model1.name %></td>
+      <td><a href="<%= model_bigint_path(model1) %>">Show</a></td>
+    </tr>
+  <% end %>
+  <% @model2.each do |model2| %>
+    <tr>
+      <td><%= model2.name %></td>
+      <td><a href="<%= model_uuid_path(model2) %>">Show</a></td>
+    </tr>
+  <% end %>
+</table>

@@ -1,0 +1,19 @@
+<div id="<%= dom_id model_bigint %>">
+  <div>
+    <strong>Name:</strong>
+    <%= model_bigint.name %>
+  </div>
+
+  <div>
+    <strong>File:</strong>
+    <%= link_to model_bigint.file.filename, model_bigint.file if model_bigint.file.attached? %>
+  </div>
+
+  <div>
+    <strong>Images:</strong>
+    <% model_bigint.images.each do |image| %>
+      <div><%= link_to image.filename, image %></div>
+    <% end %>
+  </div>
+
+</div>
