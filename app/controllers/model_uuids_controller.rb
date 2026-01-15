@@ -36,6 +36,8 @@ class ModelUuidsController < ApplicationController
 
   # PATCH/PUT /model_uuids/1 or /model_uuids/1.json
   def update
+    handle_attachment_removals
+
     respond_to do |format|
       if @model_uuid.update(model_uuid_params)
         format.html { redirect_to @model_uuid, notice: "Model uuid was successfully updated.", status: :see_other }
@@ -65,6 +67,38 @@ class ModelUuidsController < ApplicationController
 
     # Only allow a list of trusted parameters through.
     def model_uuid_params
-      params.expect(model_uuid: [ :name, :file, images: [] ])
+      allowed_params = params.expect(model_uuid: [ :name, :file, images: [] ])
+
+      # Remove file and images params if they're empty to preserve existing attachments
+      if allowed_params[:file].present?
+        allowed_params.delete(:file) if allowed_params[:file].is_a?(ActionDispatch::Http::UploadedFile) && allowed_params[:file].size == 0
+        allowed_params.delete(:file) if allowed_params[:file].blank?
+      end
+
+      if allowed_params[:images].present?
+        # Filter out empty images
+        allowed_params[:images] = allowed_params[:images].reject { |img| img.blank? || (img.respond_to?(:size) && img.size == 0) }
+        allowed_params.delete(:images) if allowed_params[:images].empty?
+      end
+
+      allowed_params
+    end
+
+    def handle_attachment_removals
+      return unless params[:model_uuid].present?
+
+      # Handle file removal
+      if params[:model_uuid][:remove_file] == '1' && @model_uuid.file.attached?
+        @model_uuid.file.purge
+      end
+
+      # Handle individual image removals
+      if @model_uuid.images.attached?
+        @model_uuid.images.each_with_index do |image, index|
+          if params[:model_uuid]["remove_images_#{index}"] == '1'
+            image.purge
+          end
+        end
+      end
     end
 end

@@ -6,13 +6,37 @@
 
   <div>
     <strong>File:</strong>
-    <%= link_to model_bigint.file.filename, model_bigint.file if model_bigint.file.attached? %>
+    <% if model_bigint.file.attached? %>
+      <div style="margin: 10px 0;">
+        <% if model_bigint.file.content_type.start_with?('image/') %>
+          <%= image_tag model_bigint.file, style: "max-width: 300px; height: auto; border: 1px solid #ddd; margin: 5px 0;" %>
+          <br>
+        <% end %>
+        <%= link_to model_bigint.file.filename, model_bigint.file, download: true %>
+        (<%= number_to_human_size(model_bigint.file.blob.byte_size) %>)
+      </div>
+    <% else %>
+      <span style="color: #666;">No file attached</span>
+    <% end %>
   </div>
 
   <div>
     <strong>Images:</strong>
-    <% model_bigint.images.each do |image| %>
-      <div><%= link_to image.filename, image %></div>
+    <% if model_bigint.images.attached? %>
+      <div style="margin: 10px 0;">
+        <% model_bigint.images.each do |image| %>
+          <div style="margin: 10px 0; padding: 10px; border: 1px solid #eee;">
+            <% if image.content_type.start_with?('image/') %>
+              <%= image_tag image, style: "max-width: 300px; height: auto; border: 1px solid #ddd; margin: 5px 0;" %>
+              <br>
+            <% end %>
+            <%= link_to image.filename, image, download: true %>
+            (<%= number_to_human_size(image.blob.byte_size) %>)
+          </div>
+        <% end %>
+      </div>
+    <% else %>
+      <span style="color: #666;">No images attached</span>
     <% end %>
   </div>
 

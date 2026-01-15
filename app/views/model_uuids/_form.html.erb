@@ -18,12 +18,33 @@
 
   <div>
     <%= form.label :file, style: "display: block" %>
+    <% if model_uuid.file.attached? %>
+      <div style="margin-bottom: 10px; padding: 10px; border: 1px solid #ddd;">
+        <strong>Current file:</strong> <%= model_uuid.file.filename %>
+        <%= form.check_box :remove_file, style: "margin-left: 10px;" %>
+        <%= form.label :remove_file, "Remove current file", style: "margin-left: 5px;" %>
+      </div>
+    <% end %>
     <%= form.file_field :file %>
+    <small style="display: block; color: #666;">Leave empty to keep current file (if any)</small>
   </div>
 
   <div>
     <%= form.label :images, style: "display: block" %>
+    <% if model_uuid.images.attached? %>
+      <div style="margin-bottom: 10px; padding: 10px; border: 1px solid #ddd;">
+        <strong>Current images:</strong>
+        <% model_uuid.images.each_with_index do |image, index| %>
+          <div style="margin: 5px 0;">
+            <%= image.filename %>
+            <%= form.check_box "remove_images_#{index}", style: "margin-left: 10px;" %>
+            <%= form.label "remove_images_#{index}", "Remove", style: "margin-left: 5px;" %>
+          </div>
+        <% end %>
+      </div>
+    <% end %>
     <%= form.file_field :images, multiple: true %>
+    <small style="display: block; color: #666;">Leave empty to keep current images (if any)</small>
   </div>
 
   <div>
